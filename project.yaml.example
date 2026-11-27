@@ -43,6 +43,9 @@ backup:
 # API keys and credentials this project's scripts read. Add the key NAME
 # here (blank) in the same commit as the code that reads it; the VALUE goes
 # in project.yaml only, never here, never in chat, a log or a commit.
-keys: {}
-#  OPENAI_API_KEY: ""
-#  RESEND_API_KEY: 1pw op://Private/Resend/credential
+keys:
+  # Deepgram: speech-to-text (nova-3-medical). https://console.deepgram.com
+  DEEPGRAM_API_KEY: ""
+  # Anthropic: transcript cleaning. https://platform.claude.com
+  ANTHROPIC_API_KEY: ""
+
