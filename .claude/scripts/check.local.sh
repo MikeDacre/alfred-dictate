@@ -1,30 +1,45 @@
 #!/usr/bin/env bash
-# check.local.sh — Alfred Dictate's own checks. PROJECT-OWNED: the kit
-# scaffolds this stub once and never touches it again (adopt.sh --update
-# refreshes every other script in .claude/scripts/, but not this one).
+# check.local.sh — Alfred Dictate's own invariants. PROJECT-OWNED: the kit
+# scaffolds this stub once and never refreshes it.
 #
-# .claude/scripts/check.sh runs this last, after its generic checks. A non-zero exit is
-# a FAIL, and check.sh gates `session.sh end` and `release.sh` — so what you
-# assert here is what this project refuses to ship without.
-#
-# This is the home for the invariants only this project can state. check.sh
-# knows about placeholders, changelogs and symlinks; it cannot know that your
-# editor config has to load its own init file, that the site has to build, or
-# that a backup profile has to have a restore drill recorded. Say nothing when
-# all is well — print only on failure.
-#
-# Examples:
-#   command -v pandoc >/dev/null || { echo "pandoc missing — man page cannot build"; exit 1; }
-#   python3 -c 'import tomllib,pathlib; tomllib.loads(pathlib.Path("pyproject.toml").read_text())' \
-#     || { echo "pyproject.toml is not valid TOML"; exit 1; }
-#   for f in bin/*; do [ -x "$f" ] || { echo "bin/$(basename "$f") is not executable"; exit 1; }; done
-#
-# session_worktrees=true: a check against something UNTRACKED (an unmanaged
-# sub-repo sitting under the project root, say) must resolve it against the
-# main checkout, not $PWD — a linked worktree never has untracked content,
-# no matter which hook triggers it. `. "$(dirname "$0")/lib.sh"` then
-# `$(mainroot)/code/some-subrepo` is the pattern; see lib.sh's mainroot().
-#
-# Nothing is asserted yet. Add the first check the day this project grows an
-# invariant worth protecting, and delete this paragraph.
-exit 0
+# check.sh runs this last and gates `session.sh end` and `release.sh`.
+# Silence means pass; print only on failure.
+set -uo pipefail
+fail=0
+err() { echo "FAIL  $*"; fail=1; }
+
+# 1. The repo is public and cleaning-prompt.md holds Mike's real dictionary:
+#    names, addresses, patient-adjacent terms. It must never become tracked.
+if git ls-files --error-unmatch cleaning-prompt.md >/dev/null 2>&1; then
+  err "cleaning-prompt.md is TRACKED — it holds personal data and this repo is public."
+fi
+
+# 2. The example prompt is tracked on purpose, but must stay stub-valued. A real
+#    name list pasted into it is the same leak by another path.
+if [ -f cleaning-prompt-example.md ]; then
+  if grep -qiE '^\s*-\s+(op://|[0-9]{1,5} [A-Z][a-z]+ (St|Ave|Road|Rd|Street))' cleaning-prompt-example.md; then
+    err "cleaning-prompt-example.md looks like it has real entries — keep it stubbed."
+  fi
+fi
+
+# 3. The Alfred workflow source must be a valid, diffable XML plist. A binary
+#    one still imports, so nothing else would catch it.
+if [ -f workflow/info.plist ]; then
+  plutil -lint workflow/info.plist >/dev/null 2>&1 \
+    || err "workflow/info.plist is not a valid plist."
+  if ! head -c 64 workflow/info.plist | grep -q '<?xml'; then
+    err "workflow/info.plist is binary — convert it: plutil -convert xml1 workflow/info.plist"
+  fi
+fi
+
+# 4. No transcript or audio may be tracked, whatever the temp location is set to.
+leaked="$(git ls-files | grep -iE '\.(wav|m4a|aiff|mp3|flac)$|\.(raw|clean)\.txt$' || true)"
+[ -n "$leaked" ] && err "audio/transcript files are tracked: $leaked"
+
+# 5. Project-owned scripts must be executable or they fail only at use time.
+for f in bin/*.sh; do
+  [ -e "$f" ] || continue
+  [ -x "$f" ] || err "$f is not executable."
+done
+
+exit $fail
