@@ -6,3 +6,9 @@ cleaning-prompt.md
 .backups/
 .worktrees/
 /project.yaml
+dist/
+.venv/
+__pycache__/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
