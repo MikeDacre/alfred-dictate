@@ -1,6 +1,6 @@
 [project]
 name = "alfred-dictate"
-version = "0.0.0"
+version = "0.1.0"
 description = "Hotkey dictation for Alfred: Deepgram transcription, Claude cleaning, clipboard"
 requires-python = ">=3.11"
 dependencies = [
