@@ -402,7 +402,7 @@ Uses Alfred UI for you to keep track of where in the flow you are.</string>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>0.0.1</string>
+	<string>0.0.0</string>
 	<key>webaddress</key>
 	<string>github.com/MikeDacre/alfred-dictate</string>
 </dict>
