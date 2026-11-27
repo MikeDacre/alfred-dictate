@@ -31,6 +31,13 @@
 ‡ THIS FILE IS MINE. Claude may add tasks I ask for, mark tasks it finishes, and
 ‡ flag stale ones — but it does not reword or delete my entries.
 
-(A) 2026-11-27 Fill CLAUDE/project.json + README.md, then run .claude/scripts/check.sh +setup
-(B) 2026-11-27 Decide the first real milestone and write it into ROADMAP.md +setup
 (C) 2026-11-27 Open the repo in Claude Code once and confirm the SessionStart digest appears and /ctx works +setup
+(A) 2026-11-27 Create project.yaml and put the Deepgram + Anthropic keys in it (bash .claude/scripts/secrets-init.sh) +setup @local
+(A) 2026-11-27 Copy cleaning-prompt-example.md to cleaning-prompt.md and fill in the real dictionary +setup @local
+(A) 2026-11-27 Pick the input device: no built-in mic is enumerated on this machine, only virtual ones +setup @local
+(B) 2026-11-27 Implement alfred-dictate toggle: capture, state file, fire audio_to_text +dictate
+(B) 2026-11-27 Implement transcribe against nova-3-medical +dictate
+(B) 2026-11-27 Implement clean against claude-sonnet-5-5 with the prompt as a cached system prefix +dictate
+(B) 2026-11-27 Wire the Text View recording UI with a live input level +dictate
+(C) 2026-11-27 Bind the hotkeys in Alfred 6 after the first bash bin/package-workflow.sh --install +dictate @local
+(C) 2026-11-27 Decide the two open questions in ROADMAP.md (clipboard vs direct typing; raw-transcript fallback) +dictate
