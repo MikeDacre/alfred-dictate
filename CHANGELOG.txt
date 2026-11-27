@@ -23,5 +23,7 @@ Maintained by Claude via .claude/scripts/changelog.py. Do not edit released sect
 - Initial project scaffold: git (main/dev), CLAUDE/ documentation, Claude Code
   hooks and skills, build system, README, project.yaml secrets handling,
   release automation (claude_init v2.2.0+2.gafc1453.dirty).
+- Alfred workflow source is now editable XML in workflow/ with bin/package-workflow.sh to build an importable .alfredworkflow.
+- /package skill for rebuilding and installing the Alfred workflow.
 
 [Unreleased]: https://github.com/MikeDacre/alfred-dictate/commits/main
