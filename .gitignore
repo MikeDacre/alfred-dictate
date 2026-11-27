@@ -1,1 +1,8 @@
 cleaning-prompt.md
+
+# --- Claude docs sub-repo (own git repo, own remote) ---
+/CLAUDE/
+/CLAUDE.md
+.backups/
+.worktrees/
+/project.yaml

@@ -1,0 +1,27 @@
+CHANGELOG
+=========
+
+All notable changes to Alfred Dictate are documented in this file.
+
+The format is based on Keep a Changelog 1.1.0
+(https://keepachangelog.com/en/1.1.0/) and this project adheres to
+Semantic Versioning 2.0.0 (https://semver.org/spec/v2.0.0.html).
+
+Categories, in order, omitting any that are empty:
+  Added       new features
+  Changed     changes in existing functionality
+  Deprecated  soon-to-be removed features
+  Removed     features removed in this release
+  Fixed       bug fixes
+  Security    vulnerabilities addressed
+
+Maintained by Claude via .claude/scripts/changelog.py. Do not edit released sections.
+
+## [Unreleased]
+
+### Added
+- Initial project scaffold: git (main/dev), CLAUDE/ documentation, Claude Code
+  hooks and skills, build system, README, project.yaml secrets handling,
+  release automation (claude_init v2.2.0+2.gafc1453.dirty).
+
+[Unreleased]: https://github.com/MikeDacre/alfred-dictate/commits/main

@@ -1,0 +1,220 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/session.sh",
+              "start",
+              "--hook"
+            ],
+            "timeout": 45,
+            "statusMessage": "Reading the project digest"
+          }
+        ]
+      },
+      {
+        "matcher": "resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/session.sh",
+              "ctx",
+              "--hook"
+            ],
+            "timeout": 30,
+            "statusMessage": "Refreshing the project digest"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/worktree-guard.sh"
+            ],
+            "timeout": 10,
+            "statusMessage": "Checking branch routing"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|ExitWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "[ -f \"$1\" ] && exec bash \"$1\" \"$2\"; exit 0",
+              "worktree-guard",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/worktree-guard.sh",
+              "guard-remove"
+            ],
+            "timeout": 10,
+            "statusMessage": "Checking worktree removal"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "grep -qs '\"type\"[[:space:]]*:[[:space:]]*\"writing\"' \"$1\" && [ -f \"$2\" ] && exec python3 \"$2\"; exit 0",
+              "content-guard",
+              "${CLAUDE_PROJECT_DIR}/CLAUDE/project.json",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/content-guard.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "[ -f \"$1\" ] && exec python3 \"$1\"; exit 0",
+              "remote-guard",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/remote-guard.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "[ -f \"$1\" ] && exec python3 \"$1\" --hook; exit 0",
+              "mdtables",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/mdtables.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "[ -f \"$1\" ] && exec bash \"$1\" \"$2\"; exit 0",
+              "worktree-guard",
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/worktree-guard.sh",
+              "autosave"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(*)",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(git checkout main*)",
+      "Bash(git switch main*)",
+      "Bash(git push*origin main*)",
+      "Bash(git push --all*)",
+      "Bash(git push --tags*)",
+      "Bash(bash scripts/release.sh*)",
+      "Bash(bash .claude/scripts/release.sh*)",
+      "Bash(make release*)",
+      "Bash(gh release*)",
+      "Bash(gh repo create*)",
+      "Bash(gh repo edit*)",
+      "Bash(gh repo delete*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch -d*)",
+      "Bash(git branch * -D*)",
+      "Bash(git branch * -d*)",
+      "Bash(git worktree remove*)",
+      "Bash(rm -r*)",
+      "Bash(rm -fr*)",
+      "Bash(git submodule add*)",
+      "Bash(uv add*)",
+      "Bash(pip install*)",
+      "Bash(pip3 install*)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(cargo add*)",
+      "Bash(brew install*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git -C * push --force*)",
+      "Bash(git -C * push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git -C * push -f*)",
+      "Bash(git -C * push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git push --delete*)",
+      "Bash(git push * --delete*)",
+      "Bash(git -C * push --delete*)",
+      "Bash(git -C * push * --delete*)",
+      "Bash(git push -d*)",
+      "Bash(git push * -d*)",
+      "Bash(git -C * push -d*)",
+      "Bash(git -C * push * -d*)",
+      "Bash(git reset --hard*)",
+      "Bash(git reset * --hard*)",
+      "Bash(git -C * reset --hard*)",
+      "Bash(git -C * reset * --hard*)",
+      "Bash(git rebase*)",
+      "Bash(git filter-*)",
+      "Bash(git tag -d*)",
+      "Bash(git tag * -d*)",
+      "Bash(git tag --delete*)",
+      "Bash(git tag * --delete*)",
+      "Bash(git clean *)",
+      "Bash(python3 scripts/todo.py rm *)",
+      "Bash(python3 .claude/scripts/todo.py rm *)",
+      "Edit(project.yaml)",
+      "Write(project.yaml)",
+      "Edit(CLAUDE.md)",
+      "Edit(CLAUDE/CLAUDE.md)",
+      "Edit(man/**)"
+    ]
+  }
+}

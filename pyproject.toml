@@ -1,0 +1,42 @@
+[project]
+name = "alfred-dictate"
+version = "0.0.0"
+description = "Alfred Dictate"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+alfred-dictate = "alfred_dictate.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+# Referenced by the Makefile's lint/build targets, so they have to be declared
+# or "make lint" dies with 'Failed to spawn: ruff'. uv sync installs the dev
+# group by default.
+dev = ["ruff", "build"]
+
+[tool.ruff]
+line-length = 88
+# Bound ruff by construction. It walks whatever path it is given, so an
+# unscoped 'ruff check .' from the repo root reaches every file in the tree,
+# including checkouts and loose files this project does not own and no
+# .gitignore covers — and 'ruff format' rewrites them in place. Naming this
+# project's own source roots here bounds every invocation, not just make lint.
+# Note this replaces ruff's default discovery: a .py added outside these roots
+# is not linted until you list it.
+include = ["src/**/*.py", "tests/**/*.py", "pyproject.toml"]
+# Ruff discovers *.py only, so an extensionless executable (bin/mytool with a
+# '#!/usr/bin/env python3' shebang) is invisible to it. List each one exactly:
+#   extend-include = ["bin/mytool"]
+extend-include = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alfred_dictate"]
+
+[tool.hatch.build.targets.sdist]
+# Without an explicit list hatchling sweeps everything under the repo root into
+# the sdist — gigabytes in a directory that holds anything else.
+only-include = ["src", "tests", "README.md", "CHANGELOG.txt", "VERSION"]

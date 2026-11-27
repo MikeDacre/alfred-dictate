@@ -1,0 +1,36 @@
+‡ TODO.txt — Alfred Dictate — todo.txt format (http://todotxt.org/)
+‡ One task per line. Lines beginning with ‡ are comments and are ignored by
+‡ tooling; strip them if you use a strict todo.txt client.
+‡
+‡ OPEN TASK
+‡   (A) 2026-08-23 Task description +project @context due:2026-08-30 key:value
+‡    │      │            │            │        │         │
+‡    │      │            │            │        │         └ due date (de facto
+‡    │      │            │            │        │           extension, not core spec)
+‡    │      │            │            │        └ @context — where/how/with what
+‡    │      │            │            └ +project — which sub-effort
+‡    │      │            └ free text
+‡    │      └ creation date, YYYY-MM-DD (after the priority; first if no priority)
+‡    └ priority, uppercase (A)-(Z), at line start, followed by one space
+‡
+‡ DONE TASK
+‡   x 2026-08-25 (A) 2026-08-23 Task description +project @context
+‡   │     │
+‡   │     └ completion date, immediately after the x
+‡   └ lowercase "x" plus a space, at line start
+‡
+‡ RULES THAT MATTER
+‡   - Priority is optional; if present it MUST be first.
+‡   - Dates are YYYY-MM-DD. Creation date follows the priority.
+‡   - +project and @context are each preceded by a single space and may appear
+‡     anywhere in the description. A task may have any number of them.
+‡   - Reserve (A) for 1-3 things. If everything is (A), nothing is.
+‡   - Sorting the file alphabetically sorts by priority. That is the point.
+‡   - Completed tasks are archived to done.txt by `python3 .claude/scripts/todo.py archive`.
+‡
+‡ THIS FILE IS MINE. Claude may add tasks I ask for, mark tasks it finishes, and
+‡ flag stale ones — but it does not reword or delete my entries.
+
+(A) 2026-11-27 Fill CLAUDE/project.json + README.md, then run .claude/scripts/check.sh +setup
+(B) 2026-11-27 Decide the first real milestone and write it into ROADMAP.md +setup
+(C) 2026-11-27 Open the repo in Claude Code once and confirm the SessionStart digest appears and /ctx works +setup
