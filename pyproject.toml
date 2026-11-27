@@ -1,9 +1,14 @@
 [project]
 name = "alfred-dictate"
 version = "0.0.0"
-description = "Alfred Dictate"
+description = "Hotkey dictation for Alfred: Deepgram transcription, Claude cleaning, clipboard"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "deepgram-sdk==7.19.0",
+    "anthropic==2.14.0",
+    "sounddevice==0.5.6",
+    "soundfile==0.14.0",
+]
 
 [project.scripts]
 alfred-dictate = "alfred_dictate.cli:main"
@@ -16,7 +21,7 @@ build-backend = "hatchling.build"
 # Referenced by the Makefile's lint/build targets, so they have to be declared
 # or "make lint" dies with 'Failed to spawn: ruff'. uv sync installs the dev
 # group by default.
-dev = ["ruff", "build"]
+dev = ["ruff", "build", "pytest"]
 
 [tool.ruff]
 line-length = 88
