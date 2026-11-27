@@ -19,9 +19,16 @@ Maintained by Claude via .claude/scripts/changelog.py. Do not edit released sect
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-27
+
 ### Added
 - Initial project scaffold: git (main/dev), CLAUDE/ documentation, Claude Code
   hooks and skills, build system, README, project.yaml secrets handling,
   release automation (claude_init v2.2.0+2.gafc1453.dirty).
+- Alfred workflow source is now editable XML in workflow/ with bin/package-workflow.sh to build an importable .alfredworkflow.
+- /package skill for rebuilding and installing the Alfred workflow.
 
-[Unreleased]: https://github.com/MikeDacre/alfred-dictate/commits/main
+[Unreleased]: https://github.com/MikeDacre/alfred-dictate/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/MikeDacre/alfred-dictate/releases/tag/v0.1.0
+
+<!-- changelog-synced: 66e09a9 -->
