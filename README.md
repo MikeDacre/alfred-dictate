@@ -9,7 +9,7 @@ text lands on your clipboard.
 it is being built. See [ROADMAP.md](ROADMAP.md).
 
 Defaults are Deepgram **nova-3-medical** for transcription and Claude
-**Sonnet 4.5+** for cleaning, both overridable.
+**Sonnet 5.5** for cleaning, both overridable.
 
 ## Why
 
@@ -37,11 +37,11 @@ bash bin/package-workflow.sh --install # builds and hands the workflow to Alfred
 
 Then, in Alfred's workflow configuration:
 
-| Variable          | What it is                                        |
-| ----------------- | ------------------------------------------------- |
-| `temp_location`   | where recordings and transcripts are written      |
-| `cleaning_prompt` | path to your `cleaning-prompt.md`                 |
-| `dictate_model_1` | transcription model (default `nova-3-medical`)    |
+| Variable          | What it is                                     |
+| ----------------- | ---------------------------------------------- |
+| `temp_location`   | where recordings and transcripts are written   |
+| `cleaning_prompt` | path to your `cleaning-prompt.md`              |
+| `dictate_model_1` | transcription model (default `nova-3-medical`) |
 
 Hotkeys are stored per-machine and are not carried in the export, so bind them
 yourself in Alfred after importing. Suggested: `cmd+ctrl+shift+d` to dictate,
